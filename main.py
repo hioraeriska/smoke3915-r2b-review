@@ -2,7 +2,7 @@
 """Smoke Detector Restaurant Review entry writer.
 
 Writes the one-line restaurant review to entry.txt in the output
-directory (argv[1], else $OUTPUT_DIR, else /output, else ./output).
+directory (argv[1], else $MAKEFUN_OUTPUT_DIR, else /output).
 """
 
 import os
@@ -14,12 +14,10 @@ ENTRY = "BEEP. One star: your lasagna smoked at 7:13, I evacuated the floor, and
 def output_dir():
     if len(sys.argv) > 1:
         return sys.argv[1]
-    env = os.environ.get("OUTPUT_DIR")
+    env = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env:
         return env
-    if os.path.isdir("/output"):
-        return "/output"
-    return os.path.join(os.getcwd(), "output")
+    return "/output"
 
 
 def main():
